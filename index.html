@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASA - Working for America</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Public+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --red: #e23a35;
+        --orange: #fc3d21;
+        --mono: "Space Mono", monospace;
+        --gutter: clamp(16px, 4vw, 40px);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: "Public Sans", Arial, sans-serif;
+        color: #111;
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #4da3ff;
+        outline-offset: 3px;
+      }
+
+      .arrow {
+        width: 20px;
+        height: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--red);
+        color: white;
+        flex-shrink: 0;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        min-height: 78px;
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 var(--gutter);
+        background: #000;
+        color: white;
+        width: 100%;
+      }
+
+      .nav-left,
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .nav-right {
+        justify-content: flex-end;
+      }
+
+      .explore,
+      .nav-item,
+      .nasa-plus {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      .logo,
+      .f-logo {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #0b3d91;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .search {
+        width: 180px;
+        max-width: 100%;
+        height: 36px;
+        padding: 5px 10px;
+        border: 1px solid #888;
+        background: transparent;
+        color: white;
+      }
+
+      .search::placeholder {
+        color: #aaa;
+      }
+
+      .live-badge {
+        border: 1px solid var(--orange);
+        padding: 3px 6px;
+        font-size: 10px;
+      }
+
+      .chevron {
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid white;
+        border-bottom: 2px solid white;
+        transform: rotate(45deg);
+      }
+
+      .menu-btn {
+        display: none;
+        background: transparent;
+        border: 0;
+        color: white;
+        font-size: 27px;
+        cursor: pointer;
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 760px;
+        height: 100vh;
+        height: 100svh;
+        max-height: 900px;
+        position: relative;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 120px 5% 150px;
+        background: #101b2b;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      .hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.82),
+          rgba(0, 0, 0, 0.12)
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 76px);
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 22px;
+      }
+
+      .hero p {
+        max-width: 580px;
+        font-size: clamp(14px, 1.6vw, 16px);
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .btn-red {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        background: var(--red);
+        color: white;
+        font-weight: 700;
+      }
+
+      .impact {
+        position: absolute;
+        z-index: 3;
+        bottom: 0;
+        left: 4%;
+        right: 4%;
+        min-height: 100px;
+        display: flex;
+        gap: 30px;
+        border-top: 1px solid #ffffff70;
+      }
+
+      .impact-item {
+        padding: 20px 0;
+        flex: 1;
+      }
+
+      .impact small {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10px;
+        margin-bottom: 12px;
+      }
+
+      .impact a {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      /* COMMON */
+
+      .wrap,
+      .universe,
+      .more-images,
+      .topics {
+        max-width: 1170px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .wrap {
+        padding: 45px 20px;
+      }
+
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        gap: 20px;
+      }
+
+      .head h2 {
+        font-size: clamp(28px, 4vw, 46px);
+        font-weight: 800;
+      }
+
+      .recent {
+        font-size: 16px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* FEATURED CARDS */
+
+      .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 180px 180px;
+        gap: 14px;
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background: #222;
+        min-width: 0;
+      }
+
+      .card img {
+        transition: transform 0.5s;
+      }
+
+      .card:hover img {
+        transform: scale(1.05);
+      }
+
+      .c1 {
+        grid-row: 1/3;
+      }
+      .c2 {
+        grid-column: 2;
+        grid-row: 1/3;
+      }
+      .c3 {
+        grid-column: 3;
+        grid-row: 1;
+      }
+      .c4 {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      .card:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.85),
+          transparent 80%
+        );
+      }
+
+      .tag {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 2;
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .text {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        right: 15px;
+        z-index: 2;
+      }
+
+      .text small {
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .text h3 {
+        font-size: clamp(17px, 2vw, 21px);
+        margin-top: 8px;
+      }
+
+      /* NEWS */
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .item {
+        display: flex;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .thumb {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .meta {
+        min-width: 0;
+      }
+
+      .meta small,
+      .date,
+      .type {
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .meta h4 {
+        font-size: 14px;
+        line-height: 1.4;
+        margin: 5px 0;
+        overflow-wrap: anywhere;
+      }
+
+      .date,
+      .type {
+        display: block;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      /* COSMOS */
+
+      .cosmos {
+        min-height: 620px;
+        position: relative;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 60px 8%;
+        background: #111827;
+        overflow: hidden;
+      }
+
+      .cosmos-bg,
+      .newsletter-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      .cosmos:after,
+      .newsletter:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.9),
+          rgba(0, 0, 0, 0.12)
+        );
+        z-index: 1;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .content h2 {
+        font-size: clamp(32px, 5vw, 52px);
+        margin-bottom: 25px;
+      }
+
+      .content p {
+        font-size: clamp(14px, 1.6vw, 16px);
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(16px, 2vw, 19px);
+        font-weight: 700;
+      }
+
+      /* UNIVERSE */
+
+      .universe-bg {
+        background: #151519;
+        color: white;
+        font-family: Inter, sans-serif;
+      }
+
+      .universe {
+        padding: 45px 20px 85px;
+      }
+
+      .uni-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 45px;
+      }
+
+      .uni-head h2 {
+        font-size: clamp(26px, 3.5vw, 36px);
+      }
+
+      .discover {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+      }
+
+      .uni-cards,
+      .tp-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .uni-card,
+      .tp-card {
+        height: 420px;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background: #222;
+        min-width: 0;
+      }
+
+      .uni-card img,
+      .tp-card img {
+        transition: transform 0.4s;
+      }
+
+      .uni-card:hover img,
+      .tp-card:hover img {
+        transform: scale(1.07);
+      }
+
+      .uni-card:after,
+      .tp-card:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.8),
+          transparent 65%
+        );
+      }
+
+      .label {
+        position: absolute;
+        z-index: 2;
+        bottom: 30px;
+        left: 20px;
+        right: 15px;
+        font-size: clamp(18px, 2vw, 25px);
+        font-weight: 800;
+      }
+
+      /* IMAGE OF THE DAY */
+
+      .iotd {
+        max-width: 1180px;
+        width: 100%;
+        margin: auto;
+        padding: 50px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1.7fr;
+        gap: 30px;
+      }
+
+      .iotd-left h2 {
+        font-size: clamp(30px, 4vw, 37px);
+        margin: 12px 0 60px;
+      }
+
+      .iotd-left h3 {
+        font-size: 21px;
+        margin-bottom: 15px;
+      }
+
+      .iotd-left p {
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .archive {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+      }
+
+      .iotd-img {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+        background: #222;
+      }
+
+      .download {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        border: none;
+        background: #1a5fe0;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .full {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        font-weight: 800;
+      }
+
+      /* GALLERIES */
+
+      .more-images {
+        padding: 45px 20px 85px;
+      }
+
+      .more-images h2,
+      .topics h2 {
+        font-size: clamp(26px, 3.5vw, 36px);
+        margin-bottom: 40px;
+      }
+
+      .galleries {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .thumbs {
+        height: 200px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 4px;
+        overflow: hidden;
+      }
+
+      .thumbs .main {
+        grid-row: 1/3;
+      }
+
+      .thumbs div {
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .gallery h3 {
+        margin-top: 17px;
+        font-size: 15px;
+      }
+
+      .count {
+        display: block;
+        margin-top: 12px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: #666;
+      }
+
+      /* NEWSLETTER */
+
+      .newsletter {
+        min-height: 560px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 60px 8%;
+        color: white;
+        background: #111827;
+        overflow: hidden;
+      }
+
+      .nl-content {
+        position: relative;
+        z-index: 2;
+        max-width: 520px;
+      }
+
+      .nl-content h2 {
+        font-size: clamp(30px, 5vw, 48px);
+        margin-bottom: 35px;
+      }
+
+      .lead {
+        font-weight: 700;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+
+      .note {
+        line-height: 1.7;
+        margin-bottom: 25px;
+      }
+
+      .note a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: underline;
+      }
+
+      .signup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 800;
+      }
+
+      /* TOPICS */
+
+      .topics {
+        padding: 45px 20px 70px;
+      }
+
+      .tp-label {
+        position: absolute;
+        bottom: 30px;
+        left: 18px;
+        right: 15px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+      }
+
+      .tp-label .title {
+        font-size: clamp(17px, 2vw, 23px);
+        font-weight: 800;
+      }
+
+      /* FOOTER */
+
+      .footer {
+        background: #000;
+        color: white;
+        padding: 55px 4%;
+      }
+
+      .f-logo {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 25px;
+      }
+
+      .f-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        gap: 25px;
+      }
+
+      .f-about h2 {
+        font-size: 21px;
+        margin-bottom: 20px;
+      }
+
+      .f-about p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #bbb;
+        margin-bottom: 20px;
+      }
+
+      .f-about a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .f-links {
+        list-style: none;
+      }
+
+      .f-links li {
+        font-size: 13px;
+        line-height: 2.5;
+      }
+
+      .f-follow h4 {
+        color: #aaa;
+        margin-bottom: 15px;
+      }
+
+      .f-follow .more {
+        display: block;
+        font-size: 13px;
+        line-height: 2.2;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 15px;
+      }
+
+      .socials a {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .f-divider {
+        border: 0;
+        border-top: 1px solid #444;
+        margin: 35px 0;
+      }
+
+      .f-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 25px;
+        font-size: 12px;
+        color: #aaa;
+      }
+
+      .f-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 30px;
+        color: #aaa;
+        font-size: 12px;
+      }
+
+      /* ========== TABLET LANDSCAPE ========== */
+
+      @media (max-width: 1100px) {
+        .nav-left,
+        .nav-right {
+          gap: 15px;
+        }
+
+        .search {
+          width: 130px;
+        }
+
+        .row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .f-top {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .f-about {
+          grid-column: 1/-1;
+        }
+      }
+
+      /* ========== TABLET PORTRAIT ========== */
+
+      @media (max-width: 900px) {
+        /* hamburger menu starts here */
+        .menu-btn {
+          display: block;
+        }
+
+        .nav-right {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          width: 100%;
+          background: #080808;
+          padding: 20px var(--gutter);
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+          flex: none;
+        }
+
+        .nav-right.open {
+          display: flex;
+        }
+
+        .hero {
+          min-height: 680px;
+        }
+
+        /* featured grid: 2 columns */
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: none;
+          grid-auto-rows: minmax(220px, auto);
+        }
+
+        .c1 {
+          grid-column: 1/-1;
+          grid-row: auto;
+          min-height: 320px;
+        }
+        .c2 {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .c3 {
+          grid-column: 2;
+          grid-row: auto;
+        }
+        .c4 {
+          grid-column: 1/-1;
+          grid-row: auto;
+        }
+
+        .uni-cards,
+        .tp-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .uni-card,
+        .tp-card {
+          height: 350px;
+        }
+
+        .iotd {
+          grid-template-columns: 1fr 1.3fr;
+        }
+
+        .iotd-left h2 {
+          margin-bottom: 30px;
+        }
+
+        .iotd-img {
+          height: 380px;
+        }
+
+        .galleries {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .f-top {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* ========== MOBILE ========== */
+
+      @media (max-width: 700px) {
+        .site-header {
+          min-height: 68px;
+        }
+
+        .search {
+          display: none;
+        }
+
+        .explore {
+          font-size: 13px;
+        }
+
+        .logo {
+          width: 38px;
+          height: 38px;
+        }
+
+        /* hero: impact strip becomes part of the flow (no overlap) */
+        .hero {
+          min-height: 0;
+          height: auto;
+          max-height: none;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          padding: 120px 20px 0;
+        }
+
+        .hero-content {
+          flex: 1;
+          width: 100%;
+          margin: 20px 0 0;
+          padding-bottom: 40px;
+        }
+
+        .impact {
+          position: relative;
+          left: auto;
+          right: auto;
+          bottom: auto;
+          margin-top: auto;
+          flex-wrap: wrap;
+          gap: 0 15px;
+          min-height: 0;
+        }
+
+        .impact-item {
+          flex: 1 1 40%;
+          padding: 12px 0;
+        }
+
+        .wrap {
+          padding: 35px 18px;
+        }
+
+        .head {
+          flex-wrap: wrap;
+          margin-bottom: 25px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          grid-auto-rows: auto;
+          gap: 12px;
+        }
+
+        .c1,
+        .c2,
+        .c3,
+        .c4 {
+          grid-column: 1;
+          grid-row: auto;
+          height: 270px;
+          min-height: 0;
+        }
+
+        .row {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .cosmos {
+          min-height: 480px;
+          padding: 45px 22px;
+        }
+
+        .universe {
+          padding: 35px 18px 55px;
+        }
+
+        .uni-head {
+          flex-wrap: wrap;
+          margin-bottom: 30px;
+        }
+
+        .uni-cards,
+        .tp-cards {
+          gap: 12px;
+        }
+
+        .uni-card,
+        .tp-card {
+          height: 280px;
+        }
+
+        .label {
+          bottom: 20px;
+          left: 14px;
+        }
+
+        .iotd {
+          grid-template-columns: 1fr;
+          padding: 35px 18px;
+          gap: 20px;
+        }
+
+        .iotd-left h2 {
+          margin-bottom: 25px;
+        }
+
+        .iotd-img {
+          height: 300px;
+        }
+
+        .more-images,
+        .topics {
+          padding: 35px 18px;
+        }
+
+        .galleries {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .thumbs {
+          height: 220px;
+        }
+
+        .newsletter {
+          min-height: 480px;
+          padding: 65px 22px;
+        }
+
+        .footer {
+          padding: 40px 20px;
+        }
+
+        .f-top {
+          gap: 25px 15px;
+        }
+
+        .f-about {
+          grid-column: 1/-1;
+        }
+
+        .f-meta {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+
+      /* ========== SMALL MOBILE ========== */
+
+      @media (max-width: 480px) {
+        .hero {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .impact-item {
+          flex: 1 1 100%;
+          padding: 10px 0;
+        }
+
+        .uni-cards,
+        .tp-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .uni-card,
+        .tp-card {
+          height: 300px;
+        }
+
+        .iotd-img {
+          height: 240px;
+        }
+
+        .f-top {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* ========== EXTRA SMALL ========== */
+
+      @media (max-width: 350px) {
+        .site-header {
+          padding: 0 10px;
+        }
+
+        .impact a {
+          font-size: 12px;
+        }
+
+        .f-top {
+          grid-template-columns: 1fr;
+        }
+
+        .f-about {
+          grid-column: auto;
+        }
+      }
+
+      /* LARGE SCREENS */
+
+      @media (min-width: 1600px) {
+        .hero {
+          padding-left: 8%;
+          padding-right: 8%;
+        }
+      }
+
+      /* TOUCH / MOTION PREFERENCES */
+
+      @media (hover: none) {
+        .card:hover img,
+        .uni-card:hover img,
+        .tp-card:hover img {
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .card img,
+        .uni-card img,
+        .tp-card img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">Loading...</div>
+
+    <script>
+      /* WEBSITE DATA */
+
+      const data = {
+        header: {
+          logo: "NASA",
+          explore: "Explore",
+          searchPlaceholder: "Search NASA",
+          nav: ["News & Events", "Multimedia"],
+          plus: "NASA+",
+        },
+
+        hero: {
+          title: "Working for America",
+          image:
+            "images/1.jpg",
+          text: "NASA’s work generated more than $73.7 billion in economic output and supported an estimated 271,315 jobs nationwide in fiscal year 2025. NASA continues to explore space, advance technology and inspire humanity.",
+          cta: { label: "Read NASA's Economic Impact Report", url: "#" },
+          impact: [
+            { label: "NASA's Impact", title: "Moon to Mars", url: "#" },
+            {
+              label: "NASA's Impact",
+              title: "Technology Transfer and Spinoff",
+              url: "#",
+            },
+            { label: "NASA's Impact", title: "Impact by State", url: "#" },
+          ],
+        },
+
+        featured: {
+          title: "Featured News",
+          more: { label: "Recently Published", url: "#" },
+          cards: [
+            {
+              type: "Blog",
+              read: "3 min read",
+              title: "Astronauts Explore New Frontiers in Space",
+              image:
+                "images/2.jpg",
+              url: "#",
+            },
+            {
+              type: "Article",
+              read: "5 min read",
+              title: "NASA Reveals New Space Telescope Discoveries",
+              image:
+                "images/3.jpg",
+              url: "#",
+            },
+            {
+              type: "News Release",
+              read: "4 min read",
+              title: "Scientists Discover Powerful Black Hole Jets",
+              image:
+                "images/4.jpg",
+              url: "#",
+            },
+            {
+              type: "Article",
+              read: "9 min read",
+              title: "Exploring the Mysteries of the Universe",
+              image:
+                "images/5.jpg",
+              url: "#",
+            },
+          ],
+          list: [
+            {
+              type: "Blog",
+              read: "2 min read",
+              title: "NASA's Parker Solar Probe Studies the Sun",
+              date: "December 9, 2026",
+              image:
+                "images/11.png",
+              url: "#",
+            },
+            {
+              type: "Article",
+              read: "5 min read",
+              title: "NASA Astronauts Continue Research in Orbit",
+              date: "December 9, 2026",
+              image:
+                "images/16.webp",
+              url: "#",
+            },
+            {
+              type: "Blog",
+              read: "4 min read",
+              title: "New Discoveries in Deep Space",
+              date: "December 8, 2026",
+              image:
+                "images/8.jpg",
+              url: "#",
+            },
+            {
+              type: "Article",
+              read: "3 min read",
+              title: "NASA's Guide to Exploring the Universe",
+              date: "December 1, 2026",
+              image:
+                "images/9.jpg",
+              url: "#",
+            },
+          ],
+        },
+
+        cosmos: {
+          title: "New Views of the Cosmos",
+          text: "Discover incredible galaxies, distant stars and mysterious cosmic structures through extraordinary observations of our universe.",
+          image:
+            "images/10.jpg",
+          cta: { label: "Explore the Cosmos", url: "#" },
+        },
+
+        universe: {
+          title: "Welcome to the Universe",
+          more: { label: "Discover More", url: "#" },
+          cards: [
+            /* Row 1 */
+            {
+              title: "Dark Matter",
+              image:
+                "images/11.jpg",
+              url: "#",
+            },
+            {
+              title: "Exoplanets",
+              image:
+                "images/12.webp",
+              url: "#",
+            },
+            {
+              title: "Black Holes",
+              image:
+                "images/13.webp",
+              url: "#",
+            },
+            {
+              title: "Eyes",
+              image:
+                "images/14.webp",
+              url: "#",
+            },
+
+            /* Row 2 */
+            {
+              title: "Galaxies",
+              image:
+                "images/15.webp",
+              url: "#",
+            },
+            {
+              title: "Stars",
+              image:
+                "images/16.webp",
+              url: "#",
+            },
+            {
+              title: "Nebulae",
+              image:
+                "images/111.jpg",
+              url: "#",
+            },
+            {
+              title: "Supernovae",
+              image:
+                "images/9.jpg",
+              url: "#",
+            },
+          ],
+        },
+
+        iotd: {
+          kicker: "Today",
+          title: "Image Of The Day",
+          headline: "A Beautiful View of the Universe",
+          text: "Explore the amazing beauty of space through NASA's extraordinary astronomical observations, revealing distant stars, galaxies and cosmic wonders.",
+          image:
+            "images/2.jpg",
+          archive: { label: "Browse Image Archive", url: "#" },
+          full: { label: "View Full Image", url: "#" },
+        },
+
+        galleries: {
+          title: "More NASA Images",
+          items: [
+            {
+              title: "Great Observatories: Hubble Space Telescope Gallery",
+              count: "422 Images",
+              images: [
+                "images/3.jpg",
+                "images/13.webp",
+                "images/4.jpg",
+              ],
+              url: "#",
+            },
+            {
+              title: "Great Observatories: James Webb Space Telescope Gallery",
+              count: "59 Images",
+              images: [
+                "images/10.webp",
+                "images/5.jpg",
+                "images/15.webp",
+              ],
+              url: "#",
+            },
+            {
+              title: "Great Observatories: Chandra X-ray Observatory Gallery",
+              count: "24 Images",
+              images: [
+                "images/3.jpg",
+                "images/8.webp",
+                "images/9.png",
+              ],
+              url: "#",
+            },
+          ],
+        },
+
+        newsletter: {
+          title: "Explore the Universe from Your Inbox",
+          image:
+            "images/10.webp",
+          lead: "Stay up-to-date on the latest discoveries from NASA, from Earth to the Moon, the Solar System and beyond.",
+          note: "We will never share your email address.",
+          privacy: { label: "Privacy Policy", url: "#" },
+          cta: { label: "Sign Up", url: "#" },
+        },
+
+        topics: {
+          title: "More Topics from NASA",
+          cards: [
+            {
+              title: "Overview of NASA's Missions",
+              image:
+                "images/11.jpg",
+              url: "#",
+            },
+            {
+              title: "Humans In Space",
+              image:
+                "images/12.webp",
+              url: "#",
+            },
+            {
+              title: "Overview of NASA's Missions",
+              image:
+                "images/13.webp",
+              url: "#",
+            },
+
+            {
+              title: "Technology",
+              image:
+                "images/14.webp",
+              url: "#",
+            },
+            {
+              title: "Science",
+              image:
+                "images/15.webp",
+              url: "#",
+            },
+            {
+              title: "Learning Resources",
+              image:
+                "images/16.webp",
+              url: "#",
+            },
+            {
+              title: "Earth",
+              image:
+                "images/14.webp",
+              url: "#",
+            },
+            {
+              title: "Our Solar System",
+              image:
+                "12",
+              url: "#",
+            },
+          ],
+        },
+
+        footer: {
+          logo: "NASA",
+          name: "National Aeronautics and Space Administration",
+          about:
+            "NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the world through discovery.",
+          mission: { label: "About NASA's Mission", url: "#" },
+          join: { label: "Join Us", url: "#" },
+          columns: [
+            ["Home", "News & Events", "Multimedia", "NASA+|live", "Missions"],
+            [
+              "Humans in Space",
+              "Earth",
+              "The Solar System",
+              "The Universe",
+              "Science",
+            ],
+            [
+              "Aeronautics",
+              "Technology",
+              "Learning Resources",
+              "About NASA",
+              "NASA en Español",
+            ],
+          ],
+          followTitle: "Follow NASA",
+          social: ["Facebook", "Instagram", "X", "YouTube"],
+          followLinks: ["More NASA Social Accounts", "NASA Newsletters"],
+          legal: [
+            "Sitemap",
+            "For Media",
+            "Privacy Policy",
+            "FOIA",
+            "No FEAR Act",
+            "Office of the IG",
+            "Budget & Annual Reports",
+            "Agency Financial Reports",
+            "Contact NASA",
+            "Accessibility",
+          ],
+          meta: [
+            ["Page Last Updated", "Dec 09, 2026"],
+            ["Page Editor", "NASA Editorial Team"],
+            ["Responsible NASA Official", "NASA"],
+          ],
+        },
+      };
+
+      /* HELPERS */
+
+      const esc = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+
+      const arrow = '<span class="arrow">→</span>';
+      // const link = (item,cls = "") =>
+      // `<a class= "${cls}" href="${esc(item.url `}"
+      const link = (item, cls = "") =>
+        `<a class="${cls}" href="${esc(item.url || "#")}">${esc(item.label)} ${arrow}</a>`;
+
+      const fallbackImage =
+        "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80";
+
+      function image(file, alt = "Space image", cls = "") {
+        return `<img class="${cls}" src="${esc(file || fallbackImage)}"
+          alt="${esc(alt)}" loading="lazy" decoding="async"
+          onerror="this.onerror=null;this.src='${fallbackImage}'">`;
+      }
+
+      /* HEADER */
+
+      function renderHeader(d) {
+        return `
+        <header class="site-header">
+          <div class="nav-left">
+            <div class="explore">
+              ${esc(d.explore)}
+              <span class="chevron"></span>
+            </div>
+            <input class="search" type="search"
+              placeholder="${esc(d.searchPlaceholder)}"
+              aria-label="${esc(d.searchPlaceholder)}">
+          </div>
+
+          <div class="logo">${esc(d.logo)}</div>
+
+          <nav class="nav-right" id="mainNav">
+          ${d.nav
+  .map((item) => `<div class="nav-item">${esc(item)}</div>`)
+  .join("")}
+
+            <div class="nasa-plus">
+              ${esc(d.plus)}
+              <span class="live-badge">LIVE</span>
+            </div>
+          </nav>
+
+          <button class="menu-btn" id="menuBtn"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNav">☰</button>
+        </header>`;
+      }
+
+      /* HERO */
+
+      function renderHero(d) {
+        return `
+        <section class="hero">
+          ${image(d.image, "Earth from space", "hero-bg")}
+
+          <div class="hero-content">
+            <h1>${esc(d.title)}</h1>
+            <p>${esc(d.text)}</p>
+            ${link(d.cta, "btn-red")}
+          </div>
+
+          <div class="impact">
+            ${d.impact
+              .map(
+                (item) => `
+              <div class="impact-item">
+                <small>${esc(item.label)}</small>
+                <a href="${esc(item.url)}">
+                  ${esc(item.title)} ${arrow}
+                </a>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        </section>`;
+      }
+
+      /* FEATURED */
+
+      function renderFeatured(d) {
+        const cards = d.cards
+          .map(
+            (c, i) => `
+          <a href="${esc(c.url)}" class="card c${i + 1}">
+            ${image(c.image, c.title)}
+            <div class="tag">${esc(c.type)}</div>
+            <div class="text">
+              <small>${esc(c.read)}</small>
+              <h3>${esc(c.title)}</h3>
+            </div>
+          </a>
+        `,
+          )
+          .join("");
+
+        const items = d.list
+          .map(
+            (c) => `
+          <a href="${esc(c.url)}" class="item">
+            <div class="thumb">${image(c.image, c.title)}</div>
+            <div class="meta">
+              <small>${esc(c.read)}</small>
+              <h4>${esc(c.title)}</h4>
+              <span class="date">${esc(c.date)}</span>
+              <span class="type">${esc(c.type)}</span>
+            </div>
+          </a>
+        `,
+          )
+          .join("");
+
+        return `
+        <section class="wrap">
+          <div class="head">
+            <h2>${esc(d.title)}</h2>
+            ${link(d.more, "recent")}
+          </div>
+          <div class="grid">${cards}</div>
+          <div class="row">${items}</div>
+        </section>`;
+      }
+
+      /* COSMOS */
+
+      function renderCosmos(d) {
+        return `
+        <section class="cosmos">
+          ${image(d.image, "Galaxy and stars", "cosmos-bg")}
+          <div class="content">
+            <h2>${esc(d.title)}</h2>
+            <p>${esc(d.text)}</p>
+            ${link(d.cta, "link")}
+          </div>
+        </section>`;
+      }
+
+      /* UNIVERSE */
+
+      function renderUniverse(d) {
+        return `
+        <div class="universe-bg">
+          <section class="universe">
+            <div class="uni-head">
+              <h2>${esc(d.title)}</h2>
+              ${link(d.more, "discover")}
+            </div>
+
+            <div class="uni-cards">
+              ${d.cards
+                .map(
+                  (c) => `
+                <a href="${esc(c.url)}" class="uni-card">
+                  ${image(c.image, c.title)}
+                  <div class="label">
+                    ${esc(c.title)} ${arrow}
+                  </div>
+                </a>
+              `,
+                )
+                .join("")}
+            </div>
+          </section>
+        </div>`;
+      }
+
+      /* IMAGE OF THE DAY */
+
+      function renderImageOfDay(d) {
+        return `
+        <section class="iotd">
+          <div class="iotd-left">
+            <span>${esc(d.kicker)}</span>
+            <h2>${esc(d.title)}</h2>
+            <h3>${esc(d.headline)}</h3>
+            <p>${esc(d.text)}</p>
+            ${link(d.archive, "archive")}
+          </div>
+
+          <div>
+            <div class="iotd-img">
+              ${image(d.image, d.headline)}
+              <button class="download" id="downloadImage"
+                aria-label="Download">↓</button>
+            </div>
+            ${link(d.full, "full")}
+          </div>
+        </section>`;
+      }
+
+      /* GALLERIES */
+
+      function renderGalleries(d) {
+        return `
+        <section class="more-images">
+          <h2>${esc(d.title)}</h2>
+
+          <div class="galleries">
+            ${d.items
+              .map(
+                (g) => `
+              <a href="${esc(g.url)}" class="gallery">
+                <div class="thumbs">
+                  ${g.images
+                    .map(
+                      (file, i) => `
+                    <div class="${i === 0 ? "main" : "side"}">
+                      ${image(file, g.title)}
+                    </div>
+                  `,
+                    )
+                    .join("")}
+                </div>
+                <h3>${esc(g.title)}</h3>
+                <span class="count">${esc(g.count)}</span>
+              </a>
+            `,
+              )
+              .join("")}
+          </div>
+        </section>`;
+      }
+
+      /* NEWSLETTER */
+
+      function renderNewsletter(d) {
+        return `
+        <section class="newsletter">
+          ${image(d.image, "Earth from space", "newsletter-bg")}
+
+          <div class="nl-content">
+            <h2>${esc(d.title)}</h2>
+            <p class="lead">${esc(d.lead)}</p>
+            <p class="note">
+              ${esc(d.note)}
+              ${link(d.privacy)}
+            </p>
+            ${link(d.cta, "signup")}
+          </div>
+        </section>`;
+      }
+
+      /* TOPICS */
+
+      function renderTopics(d) {
+        return `
+        <section class="topics">
+          <h2>${esc(d.title)}</h2>
+
+          <div class="tp-cards">
+            ${d.cards
+              .map(
+                (c) => `
+              <a href="${esc(c.url)}" class="tp-card">
+                ${image(c.image, c.title)}
+                <div class="tp-label">
+                  <span class="title">${esc(c.title)}</span>
+                  ${arrow}
+                </div>
+              </a>
+            `,
+              )
+              .join("")}
+          </div>
+        </section>`;
+      }
+
+      /* FOOTER */
+
+      function renderFooter(d) {
+        const columns = d.columns
+          .map(
+            (col) => `
+          <ul class="f-links">
+            ${col
+              .map((item) => {
+                const [label, live] = item.split("|");
+
+                return `
+                <li>
+                  <a href="#">
+                    ${esc(label)}
+                    ${live ? '<span class="live-badge">LIVE</span>' : ""}
+                  </a>
+                </li>
+              `;
+              })
+              .join("")}
+          </ul>
+        `,
+          )
+          .join("");
+
+        const socials = {
+          Facebook: "f",
+          Instagram: "◎",
+          X: "X",
+          YouTube: "▶️",
+        };
+
+        return `
+        <footer class="footer">
+          <div class="f-logo">${esc(d.logo)}</div>
+
+          <div class="f-top">
+            <div class="f-about">
+              <h2>${esc(d.name)}</h2>
+              <p>${esc(d.about)}</p>
+              ${link(d.mission, "mission")}
+              ${link(d.join, "join")}
+            </div>
+
+            ${columns}
+
+            <div class="f-follow">
+              <h4>${esc(d.followTitle)}</h4>
+
+              <div class="socials">
+                ${d.social
+                  .map(
+                    (s) => `
+                  <a href="#" aria-label="${esc(s)}">
+                    ${socials[s] || ""}
+                  </a>
+                `,
+                  )
+                  .join("")}
+              </div>
+
+              ${d.followLinks
+                .map(
+                  (t) => `
+                <a href="#" class="more">${esc(t)}</a>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <hr class="f-divider">
+
+          <nav class="f-bottom">
+            ${d.legal
+              .map(
+                (t) => `
+              <a href="#">${esc(t)}</a>
+            `,
+              )
+              .join("")}
+          </nav>
+
+          <div class="f-meta">
+            ${d.meta
+              .map(
+                ([k, v]) => `
+              <span>${esc(k)}: <b>${esc(v)}</b></span>
+            `,
+              )
+              .join("")}
+          </div>
+        </footer>`;
+      }
+
+      /* RENDER WEBSITE */
+
+      const app = document.getElementById("app");
+
+      app.innerHTML = [
+        renderHeader(data.header),
+        renderHero(data.hero),
+        renderFeatured(data.featured),
+        renderCosmos(data.cosmos),
+        renderUniverse(data.universe),
+        renderImageOfDay(data.iotd),
+        renderGalleries(data.galleries),
+        renderNewsletter(data.newsletter),
+        renderTopics(data.topics),
+        renderFooter(data.footer),
+      ].join("");
+
+      document.title = "NASA - " + data.hero.title;
+
+      /* MOBILE MENU */
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mainNav = document.getElementById("mainNav");
+
+      function closeMenu() {
+        mainNav.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      menuBtn.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+      });
+
+      /* CLOSE MENU ON OUTSIDE CLICK */
+
+      document.addEventListener("click", (event) => {
+        if (
+          !mainNav.contains(event.target) &&
+          !menuBtn.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      /* CLOSE MENU ON ESCAPE */
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      /* CLOSE MENU ON RESIZE (matches the 900px breakpoint) */
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) closeMenu();
+      });
+
+      /* IMAGE DOWNLOAD */
+
+      document.getElementById("downloadImage").addEventListener("click", () => {
+        const img = document.querySelector(".iotd-img img");
+
+        const a = document.createElement("a");
+        a.href = img.src;
+        a.download = "nasa-image-of-the-day.jpg";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.click();
+      });
+    </script>
+  </body>
+</html>
